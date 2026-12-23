@@ -1,0 +1,43 @@
+
+using MelonLoader;
+using UnityEngine;
+
+[assembly: MelonInfo(
+    typeof(layzandnom4x.Main),
+    "layzandnom4x",
+    "1.0.0",
+    "CART3R"
+)]
+
+[assembly: MelonGame(
+    "Stress Level Zero",
+    "BONELAB"
+)]
+
+namespace layzandnom4x
+{
+    public class Main : MelonMod
+    {
+        private float elapsed;
+
+        public override void OnInitializeMelon()
+        {
+            LoggerInstance.Msg(
+                "layzandnom4x initialisé !"
+            );
+        }
+
+        public override void OnUpdate()
+        {
+            elapsed += Time.deltaTime;
+
+            if (elapsed >= 10f)
+            {
+                elapsed = 0f;
+                LoggerInstance.Msg(
+                    "Mod actif sur BONELAB Quest."
+                );
+            }
+        }
+    }
+}
